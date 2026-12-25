@@ -1,15 +1,15 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/bluestar-banner-dark.svg" />
-    <img src="./assets/bluestar-banner.svg" alt="Soberheart" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./themes/sakura/sakura-banner-dark.svg" />
+    <img src="./themes/sakura/sakura-banner.svg" alt="Soberheart" width="100%" />
   </picture>
 </div>
 
 <br>
 
-<img align="right" src="./assets/original-chibi.svg" alt="Soberheart chibi character with a little black cat" width="33%" />
+<img align="right" src="./themes/sakura/sakura-chibi.svg" alt="Soberheart chibi character with a little black cat" width="33%" />
 
-<h3>💠 About Me</h3>
+<h3>🌸 About Me</h3>
 
 <p>
   Student at NTU, based in Singapore.
@@ -40,11 +40,11 @@
   <picture>
     <source
       media="(prefers-color-scheme: dark)"
-      srcset="https://raw.githubusercontent.com/Soberheart/Soberheart/output/github-contribution-grid-snake-sky-dark.svg"
+      srcset="https://raw.githubusercontent.com/Soberheart/Soberheart/output/github-contribution-grid-snake-sakura-dark.svg"
     />
     <img
-      src="https://raw.githubusercontent.com/Soberheart/Soberheart/output/github-contribution-grid-snake-sky.svg"
-      alt="Soberheart Sky-Blue Contribution Snake"
+      src="https://raw.githubusercontent.com/Soberheart/Soberheart/output/github-contribution-grid-snake-sakura.svg"
+      alt="Soberheart Sakura Contribution Snake"
       width="100%"
     />
   </picture>
@@ -53,14 +53,14 @@
 <br>
 
 <div align="center">
-  <img src="./assets/bluestar-footer.svg" alt="Blue star flowers and swaying clear glass wind chime" width="80%" />
+  <img src="./themes/sakura/sakura-footer.svg" alt="Sakura branch and swaying wind chime" width="80%" />
 </div>
 
 <br>
 
 <div align="center">
   <img
-    src="https://komarev.com/ghpvc/?username=Soberheart&label=Profile%20Views&color=7BAFD4&style=flat"
+    src="https://komarev.com/ghpvc/?username=Soberheart&label=Profile%20Views&color=E8A0B8&style=flat"
     alt="Profile Views"
   />
 </div>

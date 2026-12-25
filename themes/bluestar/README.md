@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/bluestar-banner-dark.svg" />
-    <img src="./assets/bluestar-banner.svg" alt="Soberheart" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./themes/bluestar/bluestar-banner-dark.svg" />
+    <img src="./themes/bluestar/bluestar-banner.svg" alt="Soberheart" width="100%" />
   </picture>
 </div>
 
@@ -53,7 +53,7 @@
 <br>
 
 <div align="center">
-  <img src="./assets/bluestar-footer.svg" alt="Blue star flowers and swaying clear glass wind chime" width="80%" />
+  <img src="./themes/bluestar/bluestar-footer.svg" alt="Blue star flowers and swaying clear glass wind chime" width="80%" />
 </div>
 
 <br>
