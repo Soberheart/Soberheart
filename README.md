@@ -1,13 +1,13 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./themes/camellia/camellia-banner-dark.svg" />
-    <img src="./themes/camellia/camellia-banner.svg" alt="Soberheart" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./themes/camellia/camellia-banner-dark-v2.svg" />
+    <img src="./themes/camellia/camellia-banner-v2.svg" alt="Soberheart" width="100%" />
   </picture>
 </div>
 
 <br>
 
-<img align="right" src="./themes/camellia/camellia-chibi.svg" alt="Soberheart chibi character with a little black cat" width="33%" />
+<img align="right" src="./themes/camellia/camellia-chibi-v2.svg" alt="Soberheart chibi character with a little black cat" width="33%" />
 
 <h3>🌿 About Me</h3>
 
@@ -53,7 +53,7 @@
 <br>
 
 <div align="center">
-  <img src="./themes/camellia/camellia-footer.svg" alt="Minimalist white camellia twig and swaying glass wind chime" width="80%" />
+  <img src="./themes/camellia/camellia-footer-v2.svg" alt="Minimalist white camellia twig and swaying glass wind chime" width="80%" />
 </div>
 
 <br>
