@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg" />
-    <img src="./assets/banner.svg" alt="Soberheart" width="100%" />
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/sakura-banner-dark.svg" />
+    <img src="./assets/sakura-banner.svg" alt="Soberheart" width="100%" />
   </picture>
 </div>
 
@@ -53,7 +53,7 @@
 <br>
 
 <div align="center">
-  <img src="./assets/footer.svg" alt="Sakura branch and swaying wind chime" width="80%" />
+  <img src="./assets/sakura-footer.svg" alt="Sakura branch and swaying wind chime" width="80%" />
 </div>
 
 <br>
