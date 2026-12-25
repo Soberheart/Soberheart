@@ -2,17 +2,18 @@
 """Build the animated SVG assets used by the profile README.
 
 Usage (from the repo root):
-    npm install @fontsource/fredoka          # the headline font, OFL licence
+    npm install @fontsource/fredoka          # the title font, OFL licence
     pip install fonttools uharfbuzz
     python3 scripts/build_assets.py assets node_modules
 
-Writes assets/mascot.svg, assets/hello.svg and assets/walker.svg.
-To change the headline, edit the two strings in build_hello() and rebuild.
+Writes assets/banner.svg, assets/mascot.svg and assets/footer.svg.
+To change the title, edit TITLE below and rebuild.
 
 Everything is original artwork drawn in code. Text is converted to outlines,
-so the SVGs need no web font and render the same everywhere. Every animation
-has a visible resting state, so a renderer that ignores CSS animation still
-shows the complete picture.
+so the SVGs need no web font and render the same everywhere. Colours are
+mid-tones that read on both the light and the dark GitHub theme. Every
+animation has a visible resting state, so a renderer that ignores CSS
+animation still shows the complete picture.
 """
 import math
 import pathlib
@@ -40,7 +41,11 @@ MINT = "#7CF0E0"
 CYAN = "#4CC3FF"
 SCREEN = "#2B2452"
 YEL = "#FFC83D"
-VIOLET = "#7C6BF0"
+PLUM = "#7E6BB8"     # title and line art; reads on white and on dark
+SOFT_PINK = "#F4A3C4"
+SOFT_LAV = "#C9BBF2"
+SOFT_YEL = "#FFC94D"
+TITLE = "Soberheart"
 
 REDUCED = (
     "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
@@ -278,168 +283,188 @@ class Face:
         return out, x - tracking
 
 
-def build_hello():
-    W, H = 1300, 210
-    f1 = Face(FONTS / "@fontsource/fredoka/files/fredoka-latin-700-normal.woff")
-    f2 = Face(FONTS / "@fontsource/fredoka/files/fredoka-latin-500-normal.woff")
-    line1, w1 = f1.shape("Hi hi~ I'm Soberheart", 92, tracking=5)
-    line2, w2 = f2.shape("I make robots move, then make the figures pretty", 47)
-    assert w1 < W - 120 and w2 < W - 120, (w1, w2)
-    x1, y1 = (W - w1) / 2, 104
-    x2, y2 = (W - w2) / 2 - 22, 178     # leave room for the end star
+def build_banner():
+    W, H = 1200, 240
+    face = Face(FONTS / "@fontsource/fredoka/files/fredoka-latin-700-normal.woff")
+    glyphs, tw = face.shape(TITLE, 108, tracking=4)
+    tx, ty = (W - tw) / 2, 142
 
     defs, ids = [], {}
+    letters = []
+    for i, (name, x, d, _) in enumerate(glyphs):
+        if not d:
+            continue
+        if name not in ids:
+            ids[name] = f"g{len(ids)}"
+            defs.append(f'<path id="{ids[name]}" d="{d}"/>')
+        letters.append(
+            f'<g transform="translate({n(tx + x)} {ty})"><g class="c" '
+            f'style="animation-delay:{0.25 + i * 0.07:.2f}s">'
+            f'<use href="#{ids[name]}"/></g></g>')
 
-    def ref(prefix, name, d):
-        key = (prefix, name)
-        if key not in ids:
-            ids[key] = f"{prefix}{len(ids)}"
-            defs.append(f'<path id="{ids[key]}" d="{d}"/>')
-        return ids[key]
+    def ornament(kind, color, y):
+        if kind == "star":
+            return (f'<polygon points="{star_points(0, y + 15, 15, 7)}" '
+                    f'fill="{color}" stroke="{color}" stroke-width="5" '
+                    'stroke-linejoin="round"/>')
+        if kind == "heart":
+            return (f'<path d="{HEART}" transform="translate(0 {y + 17}) '
+                    f'scale(.82)" fill="{color}"/>')
+        if kind == "spark":
+            return (f'<path d="{SPARK}" transform="translate(0 {y + 14}) '
+                    f'scale(1.15)" fill="{color}"/>')
+        return f'<circle cx="0" cy="{y + 8}" r="7.5" fill="{color}"/>'
 
-    t = 0.5
-    halo, main, small = [], [], []
-    for name, x, d, do in line1:
-        if d:
-            g = (f'<g transform="translate({n(x1 + x)} {y1})">'
-                 f'<g class="c" style="animation-delay:{t:.2f}s">')
-            halo.append(f'{g}<use href="#{ref("h", name, do)}"/></g></g>')
-            main.append(f'{g}<use href="#{ref("a", name, d)}"/></g></g>')
-        t += 0.085
-    t += 0.45
-    for name, x, d, _ in line2:
-        if d:
-            small.append(
-                f'<g transform="translate({n(x2 + x)} {y2})">'
-                f'<g class="c" style="animation-delay:{t:.2f}s">'
-                f'<use href="#{ref("b", name, d)}"/></g></g>')
-        t += 0.042
-    t_end = t + 0.15
-    star = star_points(0, 0, 19, 8.6)
-    sx, sy = x2 + w2 + 30, y2 - 15
+    def hang(x, length, kind, color, dur, delay):
+        return (
+            f'<g transform="translate({x} 0)"><g class="sway" '
+            f'style="animation-duration:{dur}s;animation-delay:{delay}s">'
+            f'<line x1="0" y1="-8" x2="0" y2="{length}" stroke="{SOFT_LAV}" '
+            'stroke-width="2.5" stroke-linecap="round"/>'
+            f'{ornament(kind, color, length)}</g></g>')
+
+    left = [(58, 62, "star", SOFT_YEL, 5.2, 0), (116, 112, "heart", SOFT_PINK, 6.1, -1.5),
+            (172, 40, "dot", SOFT_LAV, 4.6, -0.8), (228, 80, "spark", SOFT_PINK, 5.7, -2.6),
+            (282, 26, "dot", SOFT_YEL, 4.9, -3.1)]
+    right = [(W - 58, 56, "heart", SOFT_PINK, 5.6, -0.4), (W - 116, 106, "star", SOFT_YEL, 6.3, -2.2),
+             (W - 172, 38, "dot", SOFT_PINK, 4.7, -1.2), (W - 228, 84, "spark", SOFT_YEL, 5.4, -3.4),
+             (W - 282, 28, "dot", SOFT_LAV, 5.0, -0.9)]
+    hangs = "".join(hang(*h) for h in left + right)
+
+    # dotted path under the title: a start waypoint, a curve, a star at the goal
+    px0, px1, py = tx + 6, tx + tw - 22, 196
+    path = f"M{n(px0 + 14)} {py}Q{W / 2} {py + 30} {n(px1 - 18)} {py}"
+    trail = (
+        f'<circle cx="{n(px0)}" cy="{py}" r="7" fill="none" stroke="{SOFT_PINK}" stroke-width="4"/>'
+        f'<path class="dash" d="{path}" fill="none" stroke="{SOFT_LAV}" stroke-width="4" '
+        'stroke-linecap="round" stroke-dasharray="0.1 14"/>'
+        f'<g transform="translate({n(px1)} {py - 2})"><g class="twk">'
+        f'<polygon points="{star_points(0, 0, 13, 6)}" fill="{SOFT_YEL}" stroke="{SOFT_YEL}" '
+        'stroke-width="4" stroke-linejoin="round"/></g></g>')
 
     sparks = "".join(
-        f'<g transform="translate({x} {y}) scale({s})"><path class="tw" '
+        f'<g transform="translate({n(x)} {y}) scale({s})"><path class="tw" '
         f'style="animation-delay:{d}s" d="{SPARK}" fill="{c}"/></g>'
-        for x, y, s, c, d in [
-            (x1 - 52, 44, 1.5, YEL, 0), (x1 - 18, 112, 0.9, PINK, -1.3),
-            (x1 + w1 + 46, 38, 1.2, CYAN, -0.7),
-            (x1 + w1 + 22, 108, 1.6, YEL, -2.0)])
+        for x, y, s, c, d in [(tx - 44, 92, 1.3, SOFT_PINK, 0),
+                              (tx + tw + 40, 118, 1.1, SOFT_YEL, -1.4),
+                              (tx + tw + 14, 62, 0.7, SOFT_LAV, -2.3)])
+
+    # slow drifting confetti; each piece rests at (x, y) and drifts around it
+    bits = []
+    for i, (x, y, kind) in enumerate([(338, 34, "s"), (452, 214, "d"), (540, 22, "d"),
+                                      (668, 40, "s"), (752, 222, "d"), (862, 30, "d"),
+                                      (384, 176, "d"), (826, 170, "s")]):
+        c = [SOFT_PINK, SOFT_LAV, SOFT_YEL][i % 3]
+        shape = (f'<path d="{SPARK}" transform="scale(.5)" fill="{c}"/>' if kind == "s"
+                 else f'<circle r="3.5" fill="{c}"/>')
+        bits.append(
+            f'<g transform="translate({x} {y})"><g class="drift" '
+            f'style="animation-duration:{7 + i % 4 * 1.3:.1f}s;animation-delay:{-i * 1.1:.1f}s">'
+            f'{shape}</g></g>')
 
     css = f"""
-.c{{transform-box:fill-box;transform-origin:50% 100%;animation:pop .5s cubic-bezier(.34,1.56,.64,1) both}}
-@keyframes pop{{0%{{opacity:0;transform:translateY(22px) scale(.3)}}100%{{opacity:1;transform:none}}}}
-.end{{animation:pop .6s cubic-bezier(.34,1.56,.64,1) {t_end:.2f}s both}}
-.spin{{animation:spin 2.6s ease-in-out {t_end + .6:.2f}s infinite}}
-@keyframes spin{{0%,100%{{transform:rotate(-10deg) scale(1)}}50%{{transform:rotate(14deg) scale(1.18)}}}}
-.tw{{animation:tw 3.2s ease-in-out infinite}}
-@keyframes tw{{0%,100%{{transform:scale(.35) rotate(0);opacity:.35}}50%{{transform:scale(1) rotate(45deg);opacity:1}}}}
+.c{{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}}
+@keyframes rise{{0%{{opacity:0;transform:translateY(14px)}}100%{{opacity:1;transform:none}}}}
+.sway{{animation:sway 5s ease-in-out infinite}}
+@keyframes sway{{0%,100%{{transform:rotate(-3deg)}}50%{{transform:rotate(3deg)}}}}
+.dash{{animation:dash 2.4s linear infinite}}
+@keyframes dash{{to{{stroke-dashoffset:-14.1}}}}
+.twk{{animation:twk 2.6s ease-in-out infinite}}
+@keyframes twk{{0%,100%{{transform:rotate(-8deg) scale(1)}}50%{{transform:rotate(10deg) scale(1.15)}}}}
+.tw{{animation:tw 3.4s ease-in-out infinite}}
+@keyframes tw{{0%,100%{{transform:scale(.45) rotate(0);opacity:.45}}50%{{transform:scale(1) rotate(45deg);opacity:1}}}}
+.drift{{opacity:.75;animation:drift 8s ease-in-out infinite}}
+@keyframes drift{{0%,100%{{transform:translate(0,-7px) rotate(0);opacity:.35}}50%{{transform:translate(6px,7px) rotate(60deg);opacity:.9}}}}
 {REDUCED}
 """
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="ht">
-<title id="ht">Hi hi~ I'm Soberheart. I make robots move, then make the figures pretty.</title>
-<defs><linearGradient id="pk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9BCB"/><stop offset="1" stop-color="#FF5FA2"/></linearGradient>{''.join(defs)}</defs>
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="bt">
+<title id="bt">{TITLE}</title>
+<defs>{''.join(defs)}</defs>
 <style>{css}</style>
-<g fill="{WHITE}" stroke="{WHITE}" stroke-width="20" stroke-linejoin="round">{''.join(halo)}</g>
-<g fill="url(#pk)" stroke="{INK}" stroke-width="9" stroke-linejoin="round" paint-order="stroke">{''.join(main)}</g>
-<g fill="{VIOLET}">{''.join(small)}</g>
-<g transform="translate({n(sx)} {n(sy)})"><g class="end"><g class="spin"><polygon points="{star}" fill="{WHITE}" stroke="{WHITE}" stroke-width="12" stroke-linejoin="round"/><polygon points="{star}" fill="{YEL}" stroke="{INK}" stroke-width="4.5" stroke-linejoin="round"/></g></g></g>
+{hangs}
+{''.join(bits)}
+<g fill="{PLUM}">{''.join(letters)}</g>
+{trail}
 {sparks}
 </svg>
 """
-    (OUT / "hello.svg").write_text(svg, encoding="utf-8")
+    (OUT / "banner.svg").write_text(svg, encoding="utf-8")
 
 
-# ================================================================= walker
-SPRITE_BODY = [
-    "..kk......kk..",
-    ".kppk....kppk.",
-    ".kwwkkkkkkwwk.",
-    "kwwwwwwwwwwwwk",
-    "kwsssssssssswk",
-    "kwssmssssmsswk",
-    "kwssmssssmsswk",
-    "kwsssssssssswk",
-    "kwwwwwwwwwwwwk",
-    ".kkkkkkkkkkkk.",
-    "...kwwwwwwk...",
-    "...kwwppwwk...",
-    "...kkkkkkkk...",
-]
-LEGS_A = ["...ll....ll...", "...ll....ll..."]
-LEGS_B = ["....ll..ll....", "...ll....ll..."]
-PIX = {"k": INK, "w": WHITE, "p": PINK, "s": SCREEN, "m": MINT, "y": YEL,
-       "c": CYAN, "l": LAV}
-PIX_STAR = ["..y..", ".yyy.", "yyyyy", ".yyy.", ".y.y."]
-PIX_HEART = [".p.p.", "ppppp", "ppppp", ".ppp.", "..p.."]
+def build_footer():
+    W, H = 1200, 210
+    ground = 180
+    sx, sy = 500, ground - 38            # shoulder joint
+    line = f'stroke="{PLUM}" stroke-width="4.5" stroke-linejoin="round"'
 
+    def block(x, y, color):
+        return f'<rect x="{x}" y="{y}" width="32" height="32" rx="7" fill="{color}" {line}/>'
 
-def pixels(rows, px, ox=0, oy=0):
-    out = []
-    for r, row in enumerate(rows):
-        c = 0
-        while c < len(row):
-            ch = row[c]
-            if ch == ".":
-                c += 1
-                continue
-            e = c
-            while e < len(row) and row[e] == ch:
-                e += 1
-            out.append(
-                f'<rect x="{ox + c * px}" y="{oy + r * px}" '
-                f'width="{(e - c) * px}" height="{px}" fill="{PIX[ch]}"/>')
-            c = e
-    return "".join(out)
-
-
-def build_walker():
-    px = 3
-    W, H = 360, 48
-    sw = len(SPRITE_BODY[0]) * px                    # sprite width
-    body = pixels(SPRITE_BODY, px)
-    la = pixels(LEGS_A, px, oy=len(SPRITE_BODY) * px)
-    lb = pixels(LEGS_B, px, oy=len(SPRITE_BODY) * px)
-    x0, x1 = 44, W - 44 - sw
-    half = (x1 - x0) // 2
-    dots = "".join(
-        f'<rect class="d" style="animation-delay:{-i * .35:.2f}s" '
-        f'x="{x}" y="38" width="3" height="3" fill="{c}"/>'
-        for i, (x, c) in enumerate(
-            (x, [LAV, PINK, CYAN][i % 3])
-            for i, x in enumerate(range(60, W - 60, 24))))
+    stack_x = 724
+    arm = f"""
+<g transform="translate({sx} {sy})">
+<g class="a1"><g transform="rotate(20)">
+<rect x="-8" y="-86" width="16" height="94" rx="8" fill="{LAV_L}" {line}/>
+<g transform="translate(0 -86)">
+<g class="a2"><g transform="rotate(95)">
+<rect x="-7" y="-78" width="14" height="86" rx="7" fill="{LAV_L}" {line}/>
+<g transform="translate(0 -78) rotate(65)">
+<rect x="-14" y="-50" width="28" height="28" rx="6.5" fill="{SOFT_PINK}" {line}/>
+<rect x="-19" y="-30" width="8" height="26" rx="4" fill="{SOFT_LAV}" {line}/>
+<rect x="11" y="-30" width="8" height="26" rx="4" fill="{SOFT_LAV}" {line}/>
+<rect x="-19" y="-9" width="38" height="11" rx="5.5" fill="{SOFT_LAV}" {line}/>
+</g>
+<circle cx="0" cy="-78" r="7" fill="{SOFT_PINK}" {line}/>
+</g></g>
+<circle r="9" fill="{SOFT_PINK}" {line}/>
+</g>
+</g></g>
+<rect x="-15" y="6" width="30" height="24" rx="5" fill="{LAV_L}" {line}/>
+<rect x="-38" y="26" width="76" height="12" rx="6" fill="{SOFT_LAV}" {line}/>
+<circle r="11.5" fill="{SOFT_PINK}" {line}/>
+</g>"""
+    scene = f"""
+<path d="M330 {ground}H870" fill="none" stroke="{SOFT_LAV}" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M290 {ground}h14M896 {ground}h14" fill="none" stroke="{SOFT_LAV}" stroke-width="4.5" stroke-linecap="round"/>
+{block(stack_x, ground - 34, SOFT_LAV)}
+{block(stack_x, ground - 66, SOFT_YEL)}
+<rect class="ghost" x="{stack_x}" y="{ground - 98}" width="32" height="32" rx="7" fill="none" stroke="{SOFT_PINK}" stroke-width="4" stroke-dasharray="7 7" stroke-linecap="round"/>
+<path class="dash" d="M{sx + 122} {sy - 34}Q{sx + 170} {sy - 96} {stack_x + 12} {ground - 112}" fill="none" stroke="{SOFT_LAV}" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 13"/>
+{arm}
+"""
+    sparks = "".join(
+        f'<g transform="translate({x} {y}) scale({s})"><path class="tw" '
+        f'style="animation-delay:{d}s" d="{SPARK}" fill="{c}"/></g>'
+        for x, y, s, c, d in [(stack_x + 64, ground - 104, 1.0, SOFT_YEL, 0),
+                              (stack_x + 96, ground - 52, 0.7, SOFT_PINK, -1.2),
+                              (sx - 86, ground - 96, 0.8, SOFT_PINK, -2.0),
+                              (sx - 128, ground - 40, 0.6, SOFT_YEL, -0.7)])
     css = f"""
-.go{{animation:go 11s linear infinite}}
-@keyframes go{{0%{{transform:translateX({-half}px)}}48%,50%{{transform:translateX({half}px)}}98%,100%{{transform:translateX({-half}px)}}}}
-.flip{{transform-origin:{sw / 2}px 0;animation:flip 11s steps(1) infinite}}
-@keyframes flip{{0%{{transform:scaleX(1)}}49%{{transform:scaleX(-1)}}99%{{transform:scaleX(1)}}}}
-.hop{{animation:hop .36s steps(1) infinite}}
-@keyframes hop{{0%{{transform:translateY(0)}}50%{{transform:translateY(-3px)}}}}
-.la{{animation:la .36s steps(1) infinite}}
-@keyframes la{{0%{{opacity:1}}50%{{opacity:0}}}}
-.lb{{opacity:0;animation:lb .36s steps(1) infinite}}
-@keyframes lb{{0%{{opacity:0}}50%{{opacity:1}}}}
-.bo{{animation:bo 1.2s steps(2) infinite}}
-@keyframes bo{{0%{{transform:translateY(0)}}50%{{transform:translateY(-3px)}}}}
-.d{{animation:d 2.1s steps(1) infinite}}
-@keyframes d{{0%{{opacity:.25}}50%{{opacity:1}}}}
+.a1{{animation:a1 5s ease-in-out infinite}}
+@keyframes a1{{0%,100%{{transform:rotate(-2.5deg)}}50%{{transform:rotate(2.5deg)}}}}
+.a2{{animation:a2 5s ease-in-out -1.2s infinite}}
+@keyframes a2{{0%,100%{{transform:rotate(3deg)}}50%{{transform:rotate(-3deg)}}}}
+.dash{{animation:dash 2.2s linear infinite}}
+@keyframes dash{{to{{stroke-dashoffset:-13.1}}}}
+.ghost{{animation:ghost 2.6s ease-in-out infinite}}
+@keyframes ghost{{0%,100%{{opacity:.45}}50%{{opacity:1}}}}
+.tw{{animation:tw 3.4s ease-in-out infinite}}
+@keyframes tw{{0%,100%{{transform:scale(.45) rotate(0);opacity:.45}}50%{{transform:scale(1) rotate(45deg);opacity:1}}}}
 {REDUCED}
 """
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-labelledby="wt" shape-rendering="crispEdges">
-<title id="wt">A tiny pixel robot walking between a heart and a star</title>
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="270 0 660 {H}" role="img" aria-labelledby="ft">
+<title id="ft">A small robot arm stacking blocks</title>
 <style>{css}</style>
-{dots}
-<g transform="translate(12 12)"><g class="bo">{pixels(PIX_HEART, px)}</g></g>
-<g transform="translate({W - 12 - 5 * px} 12)"><g class="bo" style="animation-delay:-.6s">{pixels(PIX_STAR, px)}</g></g>
-<g transform="translate({(x0 + x1) // 2} 0)"><g class="go"><g class="flip"><g class="hop">{body}<g class="la">{la}</g><g class="lb">{lb}</g></g></g></g></g>
+{scene}
+{sparks}
 </svg>
 """
-    (OUT / "walker.svg").write_text(svg, encoding="utf-8")
+    (OUT / "footer.svg").write_text(svg, encoding="utf-8")
 
 
 if __name__ == "__main__":
+    build_banner()
     build_mascot()
-    build_hello()
-    build_walker()
+    build_footer()
     for p in sorted(OUT.glob("*.svg")):
         print(f"{p.name}: {p.stat().st_size / 1024:.1f} KB")

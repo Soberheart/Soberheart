@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="270 0 660 210" role="img" aria-labelledby="ft">
+<title id="ft">A small robot arm stacking blocks</title>
+<style>
+.a1{animation:a1 5s ease-in-out infinite}
+@keyframes a1{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+.a2{animation:a2 5s ease-in-out -1.2s infinite}
+@keyframes a2{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-3deg)}}
+.dash{animation:dash 2.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-13.1}}
+.ghost{animation:ghost 2.6s ease-in-out infinite}
+@keyframes ghost{0%,100%{opacity:.45}50%{opacity:1}}
+.tw{animation:tw 3.4s ease-in-out infinite}
+@keyframes tw{0%,100%{transform:scale(.45) rotate(0);opacity:.45}50%{transform:scale(1) rotate(45deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+
+<path d="M330 180H870" fill="none" stroke="#C9BBF2" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M290 180h14M896 180h14" fill="none" stroke="#C9BBF2" stroke-width="4.5" stroke-linecap="round"/>
+<rect x="724" y="146" width="32" height="32" rx="7" fill="#C9BBF2" stroke="#7E6BB8" stroke-width="4.5" stroke-linejoin="round"/>
+<rect x="724" y="114" width="32" height="32" rx="7" fill="#FFC94D" stroke="#7E6BB8" stroke-width="4.5" stroke-linejoin="round"/>
+<rect class="ghost" x="724" y="82" width="32" height="32" rx="7" fill="none" stroke="#F4A3C4" stroke-width="4" stroke-dasharray="7 7" stroke-linecap="round"/>
+<path class="dash" d="M622 108Q670 46 736 68" fill="none" stroke="#C9BBF2" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 13"/>
+
+<g transform="translate(500 142)">
+<g class="a1"><g transform="rotate(20)">
+<rect x="-8" y="-86" width="16" height="94" rx="8" fill="#EFE8FF" stroke="#7E6BB8" stroke-width="4.5" stroke-linejoin="round"/>
+<g transform="translate(0 -86)">
+<g class="a2"><g transform="rotate(95)">
+<rect x="-7" y="-78" width="14" height="86" rx="7" fill="#EFE8FF" stroke="#7E6BB8" stroke-width="4.5" stroke-linejoin="round"/>
+<g transform="translate(0 -78) rotate(65)">
+<rect x="-14" y="-50" width="28" height="28" rx="6.5" fill="#F4A3C4" stroke="#7E6BB8" stroke-width="4.5" stroke-linejoin="round"/>
+<rect x="-19" y="-30" width="8" height="26" rx="4" fill="#C9BBF2" stroke="#7E6BB8" stroke-width="4.5" stroke-linejoin="round"/>
+<rect x="11" y="-30" width="8" height="26" rx="4" fill="#C9BBF2" stroke="#7E6BB8" stroke-width="4.5" stroke-linejoin="round"/>
+<rect x="-19" y="-9" width="38" height="11" rx="5.5" fill="#C9BBF2" stroke="#7E6BB8" stroke-width="4.5" stroke-linejoin="round"/>
+</g>
+<circle cx="0" cy="-78" r="7" fill="#F4A3C4" stroke="#7E6BB8" stroke-width="4.5" stroke-linejoin="round"/>
+</g></g>
+<circle r="9" fill="#F4A3C4" stroke="#7E6BB8" stroke-width="4.5" stroke-linejoin="round"/>
+</g>
+</g></g>
+<rect x="-15" y="6" width="30" height="24" rx="5" fill="#EFE8FF" stroke="#7E6BB8" stroke-width="4.5" stroke-linejoin="round"/>
+<rect x="-38" y="26" width="76" height="12" rx="6" fill="#C9BBF2" stroke="#7E6BB8" stroke-width="4.5" stroke-linejoin="round"/>
+<circle r="11.5" fill="#F4A3C4" stroke="#7E6BB8" stroke-width="4.5" stroke-linejoin="round"/>
+</g>
+
+<g transform="translate(788 76) scale(1.0)"><path class="tw" style="animation-delay:0s" d="M0-12Q1.6-1.6 12 0Q1.6 1.6 0 12Q-1.6 1.6-12 0Q-1.6-1.6 0-12Z" fill="#FFC94D"/></g><g transform="translate(820 128) scale(0.7)"><path class="tw" style="animation-delay:-1.2s" d="M0-12Q1.6-1.6 12 0Q1.6 1.6 0 12Q-1.6 1.6-12 0Q-1.6-1.6 0-12Z" fill="#F4A3C4"/></g><g transform="translate(414 84) scale(0.8)"><path class="tw" style="animation-delay:-2.0s" d="M0-12Q1.6-1.6 12 0Q1.6 1.6 0 12Q-1.6 1.6-12 0Q-1.6-1.6 0-12Z" fill="#F4A3C4"/></g><g transform="translate(372 140) scale(0.6)"><path class="tw" style="animation-delay:-0.7s" d="M0-12Q1.6-1.6 12 0Q1.6 1.6 0 12Q-1.6 1.6-12 0Q-1.6-1.6 0-12Z" fill="#FFC94D"/></g>
+</svg>
