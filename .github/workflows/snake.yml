@@ -1,4 +1,4 @@
-name: Generate Sakura Contribution Snake
+name: Generate Sky-Blue Contribution Snake
 
 on:
   schedule:
@@ -12,21 +12,21 @@ permissions:
   contents: write
 
 concurrency:
-  group: sakura-snake
+  group: sky-blue-snake
   cancel-in-progress: false
 
 jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
-      - name: Generate Sakura Contribution Snake (light & dark)
+      - name: Generate Sky-Blue Contribution Snake (light & dark)
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=#D96B9B&color_dots=#FFF1F5,#F9CFDF,#F3A8C4,#E77CA6,#BA477D
-            dist/github-contribution-grid-snake-dark.svg?color_snake=#F3A0C4&color_dots=#161B22,#563247,#864563,#BD658E,#F3ABCB
+            dist/github-contribution-grid-snake-sky.svg?color_snake=#4A82B8&color_dots=#F2F7FC,#D6E8F8,#A5CBEF,#6CA5DC,#3B72AD
+            dist/github-contribution-grid-snake-sky-dark.svg?color_snake=#8CC2F2&color_dots=#161B22,#1E334D,#2B4F7A,#4D84C1,#90C6F5
 
       - name: Publish to output branch
         uses: crazy-max/ghaction-github-pages@v4
