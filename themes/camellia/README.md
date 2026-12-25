@@ -7,7 +7,7 @@
 
 <br>
 
-<img align="right" src="./themes/camellia/camellia-chibi-v2.svg" alt="Soberheart chibi character with a little black cat" width="33%" />
+<img align="right" src="./themes/camellia/camellia-chibi-v3.svg" alt="Soberheart animated chibi character with swaying hair and happy black cat" width="33%" />
 
 <h3>🌿 About Me</h3>
 
