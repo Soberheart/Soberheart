@@ -7,7 +7,7 @@
 
 <br>
 
-<img align="right" src="./assets/chibi.svg" alt="Soberheart chibi character with a little black cat" width="43%" />
+<img align="right" src="./assets/chibi.svg" alt="Soberheart chibi character with a little black cat" width="33%" />
 
 <h3>🌸 About Me</h3>
 
