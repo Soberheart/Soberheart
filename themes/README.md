@@ -1,8 +1,9 @@
 # Profile Themes
 
-This repo preserves three ready-to-use profile themes (the daily GitHub Action automatically generates both **sakura-pink** and **sky-blue** light/dark contribution snakes into the `output` branch):
+This repo preserves four ready-to-use profile themes (the daily GitHub Action automatically generates **camellia-sage**, **sakura-pink**, and **sky-blue** light/dark contribution snakes into the `output` branch):
 
-- **Pink Sakura (active default)**: `themes/sakura/README.md`
+- **Minimalist White Camellia (白山茶 · active default)**: `themes/camellia/README.md`
+- **Pink Sakura (樱花粉)**: `themes/sakura/README.md`
 - **Blue Star Flower (蓝星花)**: `themes/bluestar/README.md`
 - **Endless Summer Hydrangea (无尽夏)**: `themes/hydrangea/README.md`
 

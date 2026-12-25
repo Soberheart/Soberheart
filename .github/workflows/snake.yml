@@ -19,16 +19,18 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
-      - name: Generate Sky-Blue and Sakura Contribution Snakes (light & dark)
+      - name: Generate Camellia, Sakura, and Sky-Blue Contribution Snakes (light & dark)
         uses: Platane/snk/svg-only@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           outputs: |
-            dist/github-contribution-grid-snake-sky.svg?color_snake=#4A82B8&color_dots=#F2F7FC,#D6E8F8,#A5CBEF,#6CA5DC,#3B72AD
-            dist/github-contribution-grid-snake-sky-dark.svg?color_snake=#8CC2F2&color_dots=#161B22,#1E334D,#2B4F7A,#4D84C1,#90C6F5
+            dist/github-contribution-grid-snake-camellia.svg?color_snake=#668265&color_dots=#F4F6F1,#DCE6D7,#B6CCB0,#88A983,#5A7A58
+            dist/github-contribution-grid-snake-camellia-dark.svg?color_snake=#B4CEAE&color_dots=#161B22,#253326,#3D543E,#638564,#A4C49F
             dist/github-contribution-grid-snake-sakura.svg?color_snake=#D96B9B&color_dots=#FFF1F5,#F9CFDF,#F3A8C4,#E77CA6,#BA477D
             dist/github-contribution-grid-snake-sakura-dark.svg?color_snake=#F3A0C4&color_dots=#161B22,#563247,#864563,#BD658E,#F3ABCB
+            dist/github-contribution-grid-snake-sky.svg?color_snake=#4A82B8&color_dots=#F2F7FC,#D6E8F8,#A5CBEF,#6CA5DC,#3B72AD
+            dist/github-contribution-grid-snake-sky-dark.svg?color_snake=#8CC2F2&color_dots=#161B22,#1E334D,#2B4F7A,#4D84C1,#90C6F5
 
       - name: Publish to output branch
         uses: crazy-max/ghaction-github-pages@v4
